@@ -1,0 +1,1062 @@
+/* ===========================
+   GLOBAL LAYOUT
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+}
+.usage-layout{
+    display:flex;
+    min-height:100vh;
+    background:#f7f8fc;
+}
+
+.main-content{
+
+    flex:1;
+
+    margin-left:260px;   /* same width as sidebar */
+
+    padding:30px;
+
+    overflow-y:auto;
+
+}
+
+.usage-content{
+    flex:1;
+    padding:32px;
+    overflow-y:auto;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.usage-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.search-box{
+    width:420px;
+    height:48px;
+    background:#fff;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.search-box svg{
+    color:#8b8b8b;
+    font-size:18px;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:15px;
+    background:transparent;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.header-icons .icon{
+    font-size:22px;
+    cursor:pointer;
+    color:#555;
+}
+
+.profile{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* ===========================
+   PAGE TITLE
+=========================== */
+
+.page-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.page-top h1{
+    font-size:34px;
+    font-weight:700;
+    color:#222;
+}
+
+.page-top p{
+    margin-top:8px;
+    color:#777;
+    font-size:15px;
+}
+
+.tracking-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#fff;
+    padding:12px 18px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.tracking-box span{
+    font-weight:600;
+    color:#666;
+}
+
+.tracking-box select{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:15px;
+    cursor:pointer;
+}
+
+/* ===========================
+   STATS
+=========================== */
+
+.stats-grid{
+    display:grid;
+    gap:24px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#666;
+    margin-bottom:20px;
+}
+
+.stat-top svg{
+    font-size:22px;
+    color:#5f5ce6;
+}
+
+.stat-card h2{
+    font-size:24px;
+    color:#222;
+}
+
+.stat-card h2 span{
+    font-size:16px;
+    color:#888;
+    margin-left:5px;
+}
+
+.positive{
+    color:#22c55e;
+    margin-top:10px;
+    font-weight:600;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#ececec;
+    border-radius:20px;
+    margin-top:18px;
+}
+
+.progress-fill{
+    height:100%;
+    border-radius:20px;
+    background:#5f5ce6;
+}
+
+/* ===========================
+   WEEKLY SECTION
+=========================== */
+
+.weekly-section{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.weekly-card{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.weekly-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+}
+
+.weekly-header h2{
+    font-size:24px;
+    color:#222;
+}
+
+.weekly-header p{
+    margin-top:6px;
+    color:#777;
+}
+
+.weekly-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.reset-btn{
+    padding:12px 22px;
+    border:none;
+    background:#ececec;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.save-btn{
+    padding:12px 24px;
+    border:none;
+    background:#5f5ce6;
+    color:#fff;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#4c47d9;
+}
+
+/* ===========================
+   DAYS
+=========================== */
+
+.days-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:18px;
+    margin-bottom:28px;
+}
+
+.day-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.day-name{
+    font-size:14px;
+    color:#666;
+    margin-bottom:12px;
+    font-weight:600;
+}
+
+.day-circle{
+    width:64px;
+    height:64px;
+    border-radius:18px;
+    background:#f2f4f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:26px;
+    color:#777;
+    transition:.25s;
+}
+
+.day-circle:hover{
+    transform:translateY(-4px);
+}
+
+.day-circle.active{
+    background:#5f5ce6;
+    color:#fff;
+}
+
+.day-date{
+    margin-top:12px;
+    color:#777;
+    font-size:14px;
+}
+
+/* ===========================
+   TIP
+=========================== */
+
+.usage-tip{
+    display:flex;
+    gap:15px;
+    background:#eef3ff;
+    padding:18px;
+    border-radius:14px;
+    align-items:flex-start;
+}
+
+.tip-icon{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#5f5ce6;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+.usage-tip p{
+    color:#555;
+    line-height:1.6;
+}
+
+/* ===========================
+   RECENT CARD
+=========================== */
+
+.recent-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.recent-card h3{
+    margin-bottom:25px;
+    font-size:20px;
+}
+
+.recent-item{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:24px;
+}
+
+.recent-icon{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.success{
+    background:#22c55e;
+}
+
+.purple{
+    background:#5f5ce6;
+}
+
+.recent-item h4{
+    font-size:16px;
+    color:#222;
+}
+
+.recent-item p{
+    margin-top:5px;
+    color:#777;
+}
+
+.optimization-card{
+    margin-top:25px;
+    border-radius:18px;
+    overflow:hidden;
+    background:linear-gradient(135deg,#5f5ce6,#8b5cf6);
+    color:#fff;
+}
+
+.overlay{
+    padding:28px;
+}
+
+.overlay h4{
+    opacity:.9;
+    margin-bottom:8px;
+}
+
+.overlay h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.overlay p{
+    margin-bottom:22px;
+    opacity:.9;
+}
+
+.overlay button{
+    background:#fff;
+    color:#5f5ce6;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+}/* =====================================================
+   BOTTOM GRID
+===================================================== */
+
+.bottom-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:24px;
+    margin-bottom:30px;
+}
+
+.history-card,
+.trend-card{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.card-header h2{
+    font-size:24px;
+    color:#222;
+}
+
+.card-header p{
+    margin-top:5px;
+    color:#777;
+    font-size:14px;
+}
+
+.view-btn{
+    background:#5f5ce6;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.view-btn:hover{
+    background:#4d48dc;
+}
+
+/* =====================================================
+   HISTORY CHART
+===================================================== */
+
+.history-chart{
+    height:260px;
+    display:flex;
+    justify-content:space-between;padding-bottom: 20px;
+}
+
+.bar-group{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+}
+
+.bar{
+    width:42px;
+    border-radius:12px 12px 0 0;
+    background:linear-gradient(
+        180deg,
+        #7c72ff,
+        #5f5ce6
+    );
+    transition:.3s;
+}
+
+.bar:hover{
+    transform:scaleY(1.05);
+}
+
+.bar-group span{
+    color:#666;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* =====================================================
+   TREND CARD
+===================================================== */
+
+.trend-list{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.trend-row{
+    display:grid;
+    grid-template-columns:80px 1fr 60px;
+    align-items:center;
+    gap:15px;
+}
+
+.progress-line{
+    width:100%;
+    height:12px;
+    border-radius:20px;
+    background:#ececec;
+    overflow:hidden;
+}
+
+.line-fill{
+    height:100%;
+    background:#5f5ce6;
+    border-radius:20px;
+}
+
+.trend-row strong{
+    color:#444;
+    text-align:right;
+}
+
+/* =====================================================
+   RECOMMENDATION
+===================================================== */
+
+.recommendation-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:24px;
+    margin-bottom:40px;
+}
+
+.recommendation-card{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.recommendation-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.recommendation-top h3{
+    font-size:22px;
+}
+
+.badge{
+    padding:8px 16px;
+    border-radius:20px;
+    background:#e8f7ef;
+    color:#22c55e;
+    font-size:13px;
+    font-weight:600;
+}
+
+.recommendation-card h2{
+    font-size:34px;
+    color:#222;
+    margin-bottom:15px;
+}
+
+.recommendation-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+.recommendation-footer{
+    margin-top:30px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.recommendation-footer strong{
+    display:block;
+    font-size:30px;
+    color:#5f5ce6;
+}
+
+.recommendation-footer p{
+    margin-top:6px;
+    color:#777;
+}
+
+/* =====================================================
+   HELP CARD
+===================================================== */
+
+.help-card{
+    background:#fff;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.help-card h3{
+    font-size:22px;
+    margin-bottom:18px;
+}
+
+.help-card p{
+    line-height:1.8;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.help-card button{
+    width:100%;
+    border:none;
+    background:#5f5ce6;
+    color:#fff;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.help-card button:hover{
+    background:#4d48dc;
+}
+
+/* =====================================================
+   TABLETS
+===================================================== */
+
+@media(max-width:1100px){
+
+.main-content{
+    margin-left: 0;
+}
+.stats-grid{
+    grid-template-columns:1fr;
+}
+
+.weekly-section{
+    grid-template-columns:1fr;
+}
+
+.bottom-grid{
+    grid-template-columns:1fr;
+}
+
+.recommendation-grid{
+    grid-template-columns:1fr;
+}
+
+.search-box{
+    width:300px;
+}
+
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:768px){
+
+.usage-content{
+    padding:18px;
+}
+
+.usage-header{
+    flex-direction:column;
+    gap:20px;
+    align-items:stretch;
+}
+
+.search-box{
+    width:100%;
+}
+
+.page-top{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.page-top h1{
+    font-size:28px;
+}
+
+.tracking-box{
+    width:100%;
+    justify-content:space-between;
+}
+
+.days-grid{
+    grid-template-columns:repeat(4,1fr);
+}
+
+.day-circle{
+    width:54px;
+    height:54px;
+    font-size:22px;
+}
+
+.weekly-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+}
+
+.weekly-buttons{
+    width:100%;
+}
+
+.weekly-buttons button{
+    flex:1;
+}
+
+.history-chart{
+    height:200px;
+}
+
+.bar{
+    width:24px;
+}
+
+.card-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.trend-row{
+    grid-template-columns:60px 1fr 40px;
+}
+
+.recommendation-footer{
+    flex-direction:column;
+    gap:25px;
+}
+
+.help-card{
+    margin-bottom:90px;
+}
+
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+/* =====================================================
+   MOBILE (480px and below)
+===================================================== */
+
+@media screen and (max-width:480px){
+
+.usage-layout{
+    display:block;
+}
+
+.main-content,
+.usage-content{
+    margin-left:0;
+    width:100%;
+    padding:15px;
+    padding-bottom:90px;
+}
+
+/* Header */
+
+.usage-header{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    align-items:stretch;
+}
+
+.search-box{
+    width:100%;
+    height:45px;
+}
+
+.header-icons{
+    justify-content:flex-end;
+}
+
+/* Page Header */
+
+.page-top{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+.page-top h1{
+    font-size:24px;
+}
+
+.page-top p{
+    font-size:13px;
+}
+
+.tracking-box{
+    width:100%;
+}
+
+/* Stats */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+}
+
+.stat-card{
+    padding:18px;
+}
+
+.stat-card h2{
+    font-size:26px;
+}
+
+/* Weekly Section */
+
+.weekly-section{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.weekly-card{
+    padding:18px;
+}
+
+.weekly-header{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.weekly-buttons{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.weekly-buttons button{
+    width:100%;
+}
+
+/* Days */
+
+.days-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    justify-items:center;
+}
+
+.day-circle{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    font-size:20px;
+}
+
+.day-name{
+
+    font-size:12px;
+
+}
+
+.day-date{
+
+    font-size:11px;
+
+}
+
+/* Tip */
+
+.usage-tip{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+/* Recent */
+
+.recent-card{
+
+    padding:18px;
+
+}
+
+/* Bottom */
+
+.bottom-grid{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.history-card,
+
+.trend-card{
+
+    padding:18px;
+
+}
+
+.history-chart{
+
+    height:170px;
+
+    overflow-x:auto;
+
+}
+
+.bar{
+
+    width:20px;
+
+}
+
+.card-header{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+}
+
+/* Trend */
+
+.trend-row{
+
+    grid-template-columns:55px 1fr 40px;
+
+    gap:8px;
+
+}
+
+.trend-row span,
+
+.trend-row strong{
+
+    font-size:12px;
+
+}
+
+/* Recommendation */
+
+.recommendation-grid{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.recommendation-card{
+
+    padding:18px;
+
+}
+
+.recommendation-card h2{
+
+    font-size:24px;
+
+}
+
+.recommendation-footer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* Help */
+
+.help-card{
+
+    padding:18px;
+
+    margin-bottom:80px;
+
+}
+
+.help-card button{
+
+    width:100%;
+
+}
+
+}
+.day-circle.disabled{
+
+    background:#ececec;
+
+    color:#999;
+
+    cursor:not-allowed;
+
+    border:2px dashed #ccc;
+
+    pointer-events:none;
+
+}

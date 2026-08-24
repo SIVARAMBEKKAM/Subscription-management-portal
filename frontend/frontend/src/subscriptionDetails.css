@@ -1,0 +1,817 @@
+/* ==========================================
+            MAIN LAYOUT
+========================================== */
+
+.details-layout{
+    display:flex;
+    min-height:100vh;
+    background:#f6f7fb;
+}
+
+.details-content{
+    flex:1;
+    margin-left:260px;
+    padding:30px;
+}
+
+/* ==========================================
+              HEADER
+========================================== */
+
+.details-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.search-box{
+    width:420px;
+    height:46px;
+    background:#fff;
+    border:1px solid #e6e6e6;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 18px;
+}
+
+.search-box svg{
+    color:#7c7c7c;
+    font-size:18px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:none;
+    font-size:14px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-right svg{
+    font-size:20px;
+    color:#666;
+    cursor:pointer;
+}
+
+.profile-circle{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#4f46e5;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ==========================================
+            MOBILE HEADER
+========================================== */
+
+.mobile-header{
+    display:none;
+}
+
+/* ==========================================
+            SUBSCRIPTION TOP
+========================================== */
+
+.subscription-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.subscription-info{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.subscription-logo{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+    background:#fff;
+    border-radius:16px;
+    padding:10px;
+    border:1px solid #ececec;
+    box-shadow:0 6px 15px rgba(0,0,0,.05);
+}
+
+.subscription-info h1{
+    font-size:34px;
+    color:#222;
+    margin-bottom:6px;
+}
+
+.plan-badge{
+    display:inline-block;
+    background:#ede9fe;
+    color:#4f46e5;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.status{
+    color:#15b86b;
+    font-size:14px;
+    font-weight:500;
+}
+
+/* ==========================================
+            ACTION BUTTONS
+========================================== */
+
+.action-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.edit-btn,
+.delete-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+.edit-btn{
+    background:#fff;
+    border:1px solid #d8d8d8;
+    color:#444;
+}
+
+.edit-btn:hover{
+    background:#4f46e5;
+    color:#fff;
+}
+
+.delete-btn{
+    background:#fff4f4;
+    border:1px solid #ffd3d3;
+    color:#e53935;
+}
+
+.delete-btn:hover{
+    background:#e53935;
+    color:#fff;
+}
+
+/* ==========================================
+            SUMMARY CARDS
+========================================== */
+
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.summary-card{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.summary-card:hover{
+    transform:translateY(-5px);
+}
+
+.summary-card svg{
+    font-size:24px;
+    color:#4f46e5;
+    margin-bottom:15px;
+}
+
+.summary-card span{
+    display:block;
+    color:#888;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.summary-card h2{
+    font-size:28px;
+    color:#222;
+    font-weight:700;
+}
+
+/* ==========================================
+            MAIN GRID
+========================================== */
+
+.details-main{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+.details-left,
+.details-right{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}/* ==========================================
+            USAGE CARD
+========================================== */
+
+.usage-card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.card-header h3{
+    font-size:22px;
+    color:#222;
+}
+
+.card-header button{
+    background:#eef2ff;
+    color:#4f46e5;
+    border:none;
+    border-radius:8px;
+    padding:8px 18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ==========================================
+                CHART
+========================================== */
+
+.chart-placeholder{
+    height:320px;
+    border:2px dashed #d9d9d9;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fafbff;
+}
+
+.chart-placeholder p{
+    color:#999;
+    font-size:18px;
+}
+
+/* ==========================================
+            TIMELINE
+========================================== */
+
+.timeline-card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.timeline-card h3{
+    margin-bottom:30px;
+}
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+.timeline-item{
+    display:flex;
+    gap:18px;
+    position:relative;
+}
+
+.timeline-dot{
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:#d8d8d8;
+    margin-top:5px;
+    position:relative;
+}
+
+.timeline-dot.active{
+    background:#4f46e5;
+}
+
+.timeline-dot::after{
+    content:"";
+    position:absolute;
+    top:15px;
+    left:6px;
+    width:2px;
+    height:55px;
+    background:#e5e5e5;
+}
+
+.timeline-item:last-child .timeline-dot::after{
+    display:none;
+}
+
+.timeline-item h4{
+    color:#222;
+    margin-bottom:6px;
+}
+
+.timeline-item p{
+    color:#777;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* ==========================================
+            INFO CARD
+========================================== */
+
+.info-card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.info-card h3{
+    margin-bottom:22px;
+    color:#222;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid #efefef;
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-row span{
+    color:#888;
+}
+
+.info-row strong{
+    color:#222;
+    font-weight:600;
+}
+
+/* ==========================================
+            AI TIP
+========================================== */
+
+.tip-card{
+    background:linear-gradient(135deg,#4f46e5,#6d5ef8);
+    color:#fff;
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 10px 25px rgba(79,70,229,.25);
+}
+
+.tip-card h3{
+    margin-bottom:18px;
+    font-size:22px;
+}
+
+.tip-card p{
+    line-height:1.8;
+    opacity:.95;
+}
+
+/* ==========================================
+            MOBILE ACTIONS
+========================================== */
+
+.mobile-actions{
+    display:none;
+}
+
+/* ==========================================
+            CARD HOVER
+========================================== */
+
+.summary-card,
+.usage-card,
+.timeline-card,
+.info-card,
+.tip-card{
+
+    transition:.3s;
+
+}
+
+.summary-card:hover,
+.usage-card:hover,
+.timeline-card:hover,
+.info-card:hover,
+.tip-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.08);
+
+}/* ==========================================
+            TABLET
+========================================== */
+
+@media (max-width:1200px){
+
+.details-content{
+    margin-left:220px;
+    padding:22px;
+}
+
+.summary-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.details-main{
+    grid-template-columns:1fr;
+}
+
+.details-right{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+}
+
+/* ==========================================
+            MOBILE
+========================================== */
+
+@media (max-width:768px){
+
+.details-content{
+
+    margin-left:0;
+    padding:18px;
+    padding-bottom:120px;
+
+}
+
+/* Hide Desktop Header */
+
+.details-header{
+
+    display:none;
+
+}
+
+/* Mobile Header */
+
+.mobile-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+
+}
+
+.mobile-header h2{
+
+    font-size:22px;
+    font-weight:700;
+    color:#222;
+
+}
+
+.back-btn{
+
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    cursor:pointer;
+
+}
+
+/* ===================== */
+
+.subscription-top{
+
+    flex-direction:column;
+    text-align:center;
+    gap:20px;
+
+}
+
+.subscription-info{
+
+    flex-direction:column;
+
+}
+
+.subscription-logo{
+
+    width:90px;
+    height:90px;
+
+}
+
+.subscription-info h1{
+
+    font-size:28px;
+
+}
+
+.plan-badge{
+
+    margin-top:10px;
+
+}
+
+.status{
+
+    margin-top:12px;
+
+}
+
+/* ===================== */
+
+.action-buttons{
+
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+
+}
+
+.edit-btn,
+.delete-btn{
+
+    justify-content:center;
+
+}
+
+/* ===================== */
+
+.summary-grid{
+
+    grid-template-columns:1fr;
+    gap:18px;
+
+}
+
+.summary-card{
+
+    padding:20px;
+
+}
+
+.summary-card h2{
+
+    font-size:24px;
+
+}
+
+/* ===================== */
+
+.details-main{
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+}
+
+.details-right{
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+}
+
+/* ===================== */
+
+.chart-placeholder{
+
+    height:220px;
+
+}
+
+.card-header{
+
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+
+}
+
+.card-header button{
+
+    width:100%;
+
+}
+
+/* ===================== */
+
+.timeline{
+
+    gap:22px;
+
+}
+
+.timeline-item{
+
+    gap:14px;
+
+}
+
+.timeline-dot::after{
+
+    height:45px;
+
+}
+
+/* ===================== */
+
+.info-row{
+
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+
+}
+
+/* ===================== */
+
+.tip-card{
+
+    padding:22px;
+
+}
+
+.tip-card h3{
+
+    font-size:20px;
+
+}
+
+.tip-card p{
+
+    font-size:14px;
+
+}
+
+/* ===================== */
+
+.mobile-actions{
+
+    display:flex;
+    position:fixed;
+    left:15px;
+    right:15px;
+    bottom:75px;
+    gap:15px;
+    z-index:999;
+
+}
+
+.mobile-edit{
+
+    flex:1;
+    background:#4f46e5;
+    color:#fff;
+    border:none;
+    border-radius:14px;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    font-weight:600;
+
+}
+
+.mobile-delete{
+
+    flex:1;
+    background:#fff;
+    color:#e53935;
+    border:1px solid #e53935;
+    border-radius:14px;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    font-weight:600;
+
+}
+
+/* Hide desktop buttons */
+
+.action-buttons{
+
+    display:none;
+
+}
+
+}
+
+/* ==========================================
+            SMALL MOBILE
+========================================== */
+
+@media (max-width:480px){
+
+.details-content{
+
+    padding:15px;
+    padding-bottom:130px;
+
+}
+
+.subscription-logo{
+
+    width:75px;
+    height:75px;
+
+}
+
+.subscription-info h1{
+
+    font-size:24px;
+
+}
+
+.summary-card{
+
+    padding:18px;
+
+}
+
+.summary-card h2{
+
+    font-size:22px;
+
+}
+
+.chart-placeholder{
+
+    height:180px;
+
+}
+
+.timeline-card,
+.info-card,
+.tip-card,
+.usage-card{
+
+    padding:18px;
+
+}
+
+.mobile-edit,
+.mobile-delete{
+
+    font-size:14px;
+    padding:14px;
+
+}
+
+}

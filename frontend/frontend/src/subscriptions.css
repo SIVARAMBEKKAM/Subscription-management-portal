@@ -1,0 +1,1103 @@
+/* ==========================================
+   SUBSCRIPTIONS PAGE
+========================================== */
+
+.subscriptions-page {
+  margin-left: 250px;
+    width: calc(100% - 250px);    min-height: 100vh;
+    background: #F8F9FC;
+    padding: 30px;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.subscriptions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.subscriptions-header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.subscriptions-header p {
+    color: #6B7280;
+    font-size: 15px;
+}
+
+/* ==========================================
+   ADD BUTTON
+========================================== */
+
+.add-subscription-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: none;
+
+    background: #4F46E5;
+
+    color: white;
+
+    padding: 14px 24px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.add-subscription-btn:hover {
+
+    background: #4338CA;
+
+}
+
+.add-subscription-btn svg {
+
+    font-size: 20px;
+
+}
+
+/* ==========================================
+   SEARCH + FILTER
+========================================== */
+
+.subscription-toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.search-bar {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    background: white;
+
+    border: 1px solid #E5E7EB;
+
+    border-radius: 12px;
+
+    padding: 0 18px;
+
+    height: 50px;
+
+}
+
+.search-bar svg {
+
+    color: #9CA3AF;
+
+    font-size: 20px;
+
+}
+
+.search-bar input {
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    padding-left: 12px;
+
+    font-size: 15px;
+
+    background: transparent;
+
+}
+
+.filter-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 14px 20px;
+
+    border: 1px solid #E5E7EB;
+
+    border-radius: 12px;
+
+    background: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: .3s;
+
+}
+
+.filter-btn:hover {
+
+    background: #F9FAFB;
+
+}
+
+/* ==========================================
+   FILTERS
+========================================== */
+
+.filters {
+
+    display: grid;
+
+    grid-template-columns: 220px 220px 1fr;
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+
+}
+
+.filters select {
+
+    width: 100%;
+
+    height: 52px;
+
+    border-radius: 12px;
+
+    border: 1px solid #E5E7EB;
+
+    background: white;
+
+    padding: 0 16px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    cursor: pointer;
+
+}
+
+.filters select:focus {
+
+    border-color: #4F46E5;
+
+}
+
+/* ==========================================
+   MONTHLY SPEND CARD
+========================================== */
+
+.burn-card {
+
+    background: linear-gradient(135deg,#4F46E5,#6366F1);
+
+    border-radius: 18px;
+
+    color: white;
+
+    padding: 20px;
+    height: 80px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+.burn-card span {
+
+    font-size: 14px;
+
+    opacity: .85;
+
+}
+
+.burn-card h2 {
+
+    font-size: 34px;
+
+    margin-top: 8px;
+
+    font-weight: 700;
+
+}
+
+/* ==========================================
+   SMALL LABELS
+========================================== */
+
+.filters label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    color: #6B7280;
+
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+.search-bar,
+.filter-btn,
+.filters select,
+.add-subscription-btn,
+.burn-card{
+
+    transition:.3s ease;
+
+}
+
+.filters select:hover{
+
+    border-color:#C7D2FE;
+
+}
+
+.search-bar:hover{
+
+    border-color:#C7D2FE;
+
+}/* ==========================================
+   SUBSCRIPTION TABLE
+========================================== */
+
+.subscriptions-table{
+
+    width:100%;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid #ECEEF4;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.04);
+
+}
+
+/* ==========================================
+   TABLE HEADER
+========================================== */
+
+.table-head{
+
+    display:grid;
+
+    grid-template-columns:
+        2.8fr
+        1.3fr
+        1fr
+        1.3fr
+        1fr
+        70px;
+
+    align-items:center;
+
+    padding:18px 24px;
+
+    background:#F9FAFB;
+
+    border-bottom:1px solid #ECEEF4;
+
+}
+
+.table-head span{
+
+    font-size:13px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+    font-weight:600;
+
+    color:#6B7280;
+
+}
+
+/* ==========================================
+   TABLE ROW
+========================================== */
+
+.table-row{
+
+    display:grid;
+
+    grid-template-columns:
+        2.8fr
+        1.3fr
+        1fr
+        1.3fr
+        1fr
+        70px;
+
+    align-items:center;
+
+    padding:20px 24px;
+
+    border-bottom:1px solid #F1F3F6;
+
+    transition:.3s;
+
+}
+
+.table-row:last-child{
+
+    border-bottom:none;
+
+}
+
+.table-row:hover{
+
+    background:#F8FAFC;
+
+}
+
+/* ==========================================
+   VENDOR
+========================================== */
+
+.vendor{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.vendor img{
+
+    width:50px;
+
+    height:50px;
+
+    object-fit:contain;
+
+    border-radius:12px;
+
+    background:#fff;
+
+    border:1px solid #ECEEF4;
+
+    padding:8px;
+
+}
+
+.vendor h4{
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:#111827;
+
+    margin-bottom:4px;
+
+}
+
+.vendor p{
+
+    font-size:13px;
+
+    color:#6B7280;
+
+}
+
+/* ==========================================
+   CATEGORY
+========================================== */
+
+.category-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:max-content;
+
+    padding:8px 14px;
+
+    background:#EEF2FF;
+
+    color:#4338CA;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+   BILLING
+========================================== */
+
+.table-row strong{
+
+    display:block;
+
+    font-size:16px;
+
+    color:#111827;
+
+}
+
+.table-row p{
+
+    margin-top:4px;
+
+    color:#9CA3AF;
+
+    font-size:13px;
+
+}
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:max-content;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.status.active{
+
+    background:#ECFDF5;
+
+    color:#16A34A;
+
+}
+
+.status.paused{
+
+    background:#FEF3C7;
+
+    color:#D97706;
+
+}
+
+.status.expired{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+}
+
+/* ==========================================
+   ACTION BUTTON
+========================================== */
+
+.action{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    background:#F3F4F6;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.action svg{
+
+    font-size:18px;
+
+    color:#6B7280;
+
+}
+
+.action:hover{
+
+    background:#4F46E5;
+
+}
+
+.action:hover svg{
+
+    color:white;
+
+}
+
+/* ==========================================
+   TABLE SCROLL
+========================================== */
+
+.subscriptions-table{
+
+    overflow-x:auto;
+
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+.vendor img{
+
+    transition:.3s;
+
+}
+
+.table-row:hover .vendor img{
+
+    transform:scale(1.05);
+
+}
+
+.table-row:hover .vendor h4{
+
+    color:#4F46E5;
+
+}
+
+/* ==========================================
+   TABLE SPACING
+========================================== */
+
+.table-head span:nth-child(2),
+
+.table-row span:nth-child(2){
+
+    justify-self:start;
+
+}
+
+.table-head span:last-child,
+
+.table-row button{
+
+    justify-self:end;
+
+}/* ==========================================
+   OPTIMIZATION CARD
+========================================== */
+
+.optimization-card{
+
+    margin-top:30px;
+
+    background:linear-gradient(135deg,#EEF2FF,#FFFFFF);
+
+    border:1px solid #DDE3FF;
+
+    border-radius:18px;
+
+    padding:25px 30px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.optimization-card h2{
+
+    font-size:22px;
+
+    color:#111827;
+
+    margin-bottom:8px;
+
+}
+
+.optimization-card p{
+
+    color:#6B7280;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+}
+
+.optimization-card button{
+
+    border:none;
+
+    background:#4F46E5;
+
+    color:white;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.optimization-card button:hover{
+
+    background:#4338CA;
+
+}
+
+
+/* ==========================================
+   FLOATING ADD BUTTON
+========================================== */
+
+.floating-btn{
+
+    display:none;
+
+}
+
+
+/* ==========================================
+   MOBILE CARDS
+========================================== */
+
+.mobile-cards{
+
+    display:none;
+
+}
+
+.subscription-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    border:1px solid #ECEEF4;
+
+    padding:18px;
+
+    margin-bottom:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.04);
+
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.card-middle{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:16px;
+
+    padding:12px 0;
+
+    border-top:1px solid #F3F4F6;
+
+    border-bottom:1px solid #F3F4F6;
+
+}
+
+.card-middle span:first-child{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#111827;
+
+}
+
+.card-middle span:last-child{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+.card-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.card-bottom span:first-child{
+
+    color:#6B7280;
+
+    font-size:13px;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.filters{
+
+grid-template-columns:1fr 1fr;
+
+}
+
+.burn-card{
+
+grid-column:1/3;
+height: 80px;
+
+}
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media(max-width:768px){
+
+.subscriptions-page{
+margin-left: 0;
+margin-right: 0;
+padding:18px;
+width: 100%;
+margin-bottom: 50px;
+
+}
+
+.subscriptions-header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+.subscriptions-header p{
+    display: none;
+}
+
+.subscription-toolbar{
+
+flex-direction:column;
+
+}
+
+.search-bar{
+
+width:100%;
+
+}
+
+.filter-btn{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.filters{
+
+grid-template-columns:1fr;
+
+}
+
+.burn-card{
+
+grid-column:auto;
+
+}
+
+.subscriptions-table{
+
+display:none;
+
+}
+
+.mobile-cards{
+
+display:block;
+
+}
+
+.optimization-card{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+.optimization-card button{
+
+width:100%;
+
+}
+
+
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:480px){
+/* ============================
+   Floating Add Button
+============================ */
+
+.floating-btn{
+    position: fixed;
+
+    bottom: 90px;
+    right: 20px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #4F46E5;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(79,70,229,.35);
+
+    transition: all .3s ease;
+
+    z-index: 999;
+}
+
+.floating-btn:hover{
+
+    background:#4338CA;
+
+    transform: translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(79,70,229,.45);
+
+}
+
+.floating-btn:active{
+
+    transform: scale(.95);
+
+}
+
+.floating-btn svg{
+
+    font-size:28px;
+
+}
+.subscriptions-page{
+width: 100%;
+padding:15px;
+margin-bottom: 50px;
+
+}
+.burn-card{
+    height: 50px;
+   
+}
+.burn-card h2{
+    font-size: 24px;
+}
+.burn-card span{
+    font-size: 14px;
+}
+.subscriptions-header h1{
+
+font-size:26px;
+
+}
+
+.subscriptions-header p{
+
+font-size:14px;
+
+}
+
+.add-subscription-btn{
+
+display:none;
+
+}
+
+.card-middle span:first-child{
+
+font-size:20px;
+
+}
+
+.optimization-card{
+
+padding:20px;
+
+}
+
+.optimization-card h2{
+
+font-size:18px;
+
+}
+
+.optimization-card p{
+
+font-size:14px;
+
+}
+
+}
+
+
+/* ==========================================
+   SMALL DEVICES
+========================================== */
+
+@media(max-width:360px){
+
+.subscriptions-page{
+
+padding:12px;
+
+}
+
+.subscription-card{
+
+padding:15px;
+
+}
+
+.vendor img{
+
+width:42px;
+
+height:42px;
+
+}
+
+.vendor h3{
+
+font-size:15px;
+
+}
+
+.card-middle span:first-child{
+
+font-size:18px;
+
+}
+
+.floating-btn{
+
+width:54px;
+
+height:54px;
+
+font-size:22px;
+
+}
+
+}
+.mobileadd-button{
+    display:none;
+}
