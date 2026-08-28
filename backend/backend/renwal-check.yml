@@ -1,0 +1,16 @@
+name: Daily Renewal Check
+
+on:
+  schedule:
+    - cron: '0 8 * * *'   # runs daily at 8:00 AM UTC
+  workflow_dispatch:        # lets you trigger it manually from GitHub too
+
+jobs:
+  trigger-renewal-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call renewal check endpoint
+        run: |
+          curl -X POST https://your-backend-url.onrender.com/api/cron/check-renewals \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" \
+            -f
