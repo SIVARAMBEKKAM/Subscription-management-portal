@@ -1,4 +1,4 @@
-const Subscription = require('./Subscription');
+const Subscription = require('./subscriptionmodel');
 const sendReminderEmail = require('./sendReminderEmail');
 
 const REMINDER_WINDOWS = [
