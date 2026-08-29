@@ -53,7 +53,7 @@ function EditSubscription() {
 
             const res = await axios.get(
 
-                `http://localhost:8000/api/subscription/details/${id}`
+                `https://subscription-management-portal.onrender.com/api/subscription/details/${id}`
 
             );
 

@@ -69,7 +69,7 @@ function AddSubscription() {
 
       const res = await axios.post(
 
-        "http://localhost:8000/api/subscription/add",
+        "https://subscription-management-portal.onrender.com/api/subscription/add",
 
         data
 

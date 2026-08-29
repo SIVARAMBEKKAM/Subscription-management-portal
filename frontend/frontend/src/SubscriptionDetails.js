@@ -207,7 +207,7 @@ function SubscriptionDetails() {
         try {
 
             await axios.delete(
-                `http://localhost:8000/api/subscription/delete/${id}`
+                `https://subscription-management-portal.onrender.com/api/subscription/delete/${id}`
             );
 
 
