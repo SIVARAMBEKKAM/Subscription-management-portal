@@ -14,7 +14,7 @@ const {
 
     deleteSubscription
 
-} = require("./subscriptionController");
+} = require("./subscriptioncontroller");
 
 
 // Add Subscription
