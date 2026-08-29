@@ -14,7 +14,7 @@ import {
 
 function AddSubscription() {
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(localStorage.getItem("user") || "null");
 
   const [formData, setFormData] = useState({
     vendor: "",
@@ -41,6 +41,11 @@ function AddSubscription() {
   };
 
   const saveSubscription = async () => {
+
+    if (!user || !user._id) {
+      alert("You must be logged in to add a subscription. Please log in and try again.");
+      return;
+    }
 
     try {
 
@@ -109,7 +114,7 @@ catch (err) {
 
     console.log("Message:", err.message);
 
-    alert(err.message);
+    alert(err.response?.data?.message || err.message);
 
 }
 
