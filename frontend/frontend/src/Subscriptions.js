@@ -54,7 +54,7 @@ function Subscriptions() {
 
       const res = await axios.get(
 
-        `hhttps://subscription-management-portal.onrender.com/api/subscription/${user._id}`
+        `https://subscription-management-portal.onrender.com/api/subscription/${user._id}`
 
       );
       console.log(user);

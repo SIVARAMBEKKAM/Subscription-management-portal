@@ -33,6 +33,9 @@ function Register() {
         }
       );
 
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+
       alert("Registration Successful");
 
       navigate("/dashboard");
@@ -60,19 +63,19 @@ function Register() {
         provider
       );
   
-      const user = result.user;
+      const firebaseUser = result.user;
   
-      await axios.post(
+      const response = await axios.post(
         "https://suboptimize-backend.onrender.com/api/auth/google",
         {
-          email: user.email,
-          uid: user.uid
+          email: firebaseUser.email,
+          uid: firebaseUser.uid
         }
       );
   
       localStorage.setItem(
         "user",
-        JSON.stringify(user)
+        JSON.stringify(response.data.user)
       );
   
       navigate("/dashboard");

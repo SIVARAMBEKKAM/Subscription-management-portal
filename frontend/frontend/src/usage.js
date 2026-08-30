@@ -152,7 +152,7 @@ function Usage() {
 
             const res = await axios.get(
 
-                `http://localhost:8000/api/usage/history/${selectedSubscription}`
+                `https://subscription-management-portal.onrender.com/api/usage/history/${selectedSubscription}`
 
             );
 
@@ -213,7 +213,7 @@ function Usage() {
 
             const res = await axios.get(
 
-                `http://localhost:8000/api/usage/current/${selectedSubscription}`
+                `https://subscription-management-portal.onrender.com/api/usage/current/${selectedSubscription}`
 
             );
 
@@ -294,7 +294,7 @@ function Usage() {
 
             const res = await axios.get(
 
-                `http://localhost:8000/api/usage/current/${selectedSubscription}`
+                `https://subscription-management-portal.onrender.com/api/usage/current/${selectedSubscription}`
 
             );
 
@@ -431,7 +431,7 @@ function Usage() {
 
             await axios.post(
 
-                "http://localhost:8000/api/usage/save",
+                "https://subscription-management-portal.onrender.com/api/usage/save",
 
                 {
 
