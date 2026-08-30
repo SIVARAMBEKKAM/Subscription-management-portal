@@ -33,7 +33,7 @@ const handleLogin = async (e) => {
     const password = passwordref.current.value;
 
     const res = await axios.post(
-      "https://suboptimize-backend.onrender.com/api/auth/login",
+      "https://subscription-management-portal.onrender.com/api/auth/login",
       {
         email,
         password
@@ -67,7 +67,7 @@ const handleLogin = async (e) => {
     const firebaseUser = result.user;
 
     const response = await axios.post(
-      "https://suboptimize-backend.onrender.com/api/auth/google",
+      "https://subscription-management-portal.onrender.com/api/auth/google",
       {
         email: firebaseUser.email,
         uid: firebaseUser.uid,

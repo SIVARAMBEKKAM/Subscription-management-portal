@@ -25,7 +25,7 @@ function Register() {
 
     try {
       const res = await axios.post(
-        "https://suboptimize-backend.onrender.com/api/auth/register",
+        "https://subscription-management-portal.onrender.com/api/auth/register",
         {
           email: emailref.current.value,
           password: passwordref.current.value
@@ -67,7 +67,7 @@ function Register() {
       const firebaseUser = result.user;
 
       const response = await axios.post(
-        "https://suboptimize-backend.onrender.com/api/auth/google",
+        "https://subscription-management-portal.onrender.com/api/auth/google",
         {
           email: firebaseUser.email,
           uid: firebaseUser.uid
