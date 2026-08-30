@@ -33,7 +33,7 @@ function Dashboard() {
       }
 
       const res = await axios.get(
-        `hhttps://subscription-management-portal.onrender.com/api/dashboard/${user._id}`
+        `https://subscription-management-portal.onrender.com/api/dashboard/${user._id}`
       );
 
       console.log("Dashboard Response:", res.data);
