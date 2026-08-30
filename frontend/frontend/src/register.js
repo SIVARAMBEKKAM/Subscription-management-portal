@@ -2,9 +2,7 @@ import React from 'react'
 import './sign.css'
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { GoogleLogin } from "@react-oauth/google";
 import { useRef } from "react";
-import Dashboard from './dashboard';
 import {
   signInWithPopup
 } from "firebase/auth";
@@ -13,6 +11,8 @@ import {
   auth,
   provider
 } from "./firebase";
+
+
 
 function Register() {
 
@@ -25,14 +25,13 @@ function Register() {
 
     try {
       const res = await axios.post(
-        "https://subscription-management-portal.onrender.com/api/auth/register",
+        "https//subscription-management-portal.onrender.com/api/auth/register",
         {
           email: emailref.current.value,
           password: passwordref.current.value
         }
       );
 
-      // Only store and redirect if the backend actually returned a valid user + token
       if (res.data && res.data.user && res.data.token) {
         localStorage.setItem("token", res.data.token);
         localStorage.setItem("user", JSON.stringify(res.data.user));
@@ -56,14 +55,9 @@ function Register() {
     }
   };
 
-  // Google Register/Login
   const handleGoogleLogin = async () => {
     try {
-      const result = await signInWithPopup(
-        auth,
-        provider
-      );
-
+      const result = await signInWithPopup(auth, provider);
       const firebaseUser = result.user;
 
       const response = await axios.post(
@@ -81,7 +75,6 @@ function Register() {
         }
         navigate("/dashboard");
       } else {
-        console.warn("Google login succeeded but response is missing user:", response.data);
         alert("Google login succeeded but something went wrong loading your account.");
       }
 
@@ -135,10 +128,7 @@ function Register() {
           <span>OR CONTINUE WITH</span>
         </div>
 
-        <button
-          className="google-btn"
-          onClick={handleGoogleLogin}
-        >
+        <button className="google-btn" onClick={handleGoogleLogin}>
           <img
             src="https://www.svgrepo.com/show/475656/google-color.svg"
             alt=""
