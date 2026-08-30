@@ -13,58 +13,59 @@ import {
   auth,
   provider
 } from "./firebase";
+
 function Register() {
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   const emailref = useRef();
   const passwordref = useRef();
-   const handleRegister = async (e) => {
 
+  const handleRegister = async (e) => {
     e.preventDefault();
 
     try {
-
       const res = await axios.post(
         "https://suboptimize-backend.onrender.com/api/auth/register",
         {
-          // name: nameref.current.value,
           email: emailref.current.value,
           password: passwordref.current.value
         }
       );
 
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      // Only store and redirect if the backend actually returned a valid user + token
+      if (res.data && res.data.user && res.data.token) {
+        localStorage.setItem("token", res.data.token);
+        localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      alert("Registration Successful");
-
-      navigate("/dashboard");
+        alert("Registration Successful");
+        navigate("/dashboard");
+      } else {
+        console.warn("Register succeeded but response is missing user/token:", res.data);
+        alert("Registration succeeded but something went wrong loading your account. Please try logging in.");
+        navigate("/");
+      }
 
     } catch (error) {
+      console.log(error);
+      console.log(error.response?.data);
 
-  console.log(error);
-  console.log(error.response?.data);
-
-  alert(
-    error.response?.data?.message ||
-    error.message
-  );
-}
-
-    };
-  
+      alert(
+        error.response?.data?.message ||
+        error.message
+      );
+    }
+  };
 
   // Google Register/Login
   const handleGoogleLogin = async () => {
     try {
-  
       const result = await signInWithPopup(
         auth,
         provider
       );
-  
+
       const firebaseUser = result.user;
-  
+
       const response = await axios.post(
         "https://suboptimize-backend.onrender.com/api/auth/google",
         {
@@ -72,23 +73,25 @@ function Register() {
           uid: firebaseUser.uid
         }
       );
-  
-      localStorage.setItem(
-        "user",
-        JSON.stringify(response.data.user)
-      );
-  
-      navigate("/dashboard");
-  
+
+      if (response.data && response.data.user) {
+        localStorage.setItem("user", JSON.stringify(response.data.user));
+        if (response.data.token) {
+          localStorage.setItem("token", response.data.token);
+        }
+        navigate("/dashboard");
+      } else {
+        console.warn("Google login succeeded but response is missing user:", response.data);
+        alert("Google login succeeded but something went wrong loading your account.");
+      }
+
     } catch (error) {
-  
       console.log(error);
-  
+      alert(error.response?.data?.message || error.message);
     }
   };
-  
+
   return (
-    
     <div className="signup-page">
       <div className="brand">
         <div className="logo"><img src='icon.png'></img></div>
@@ -101,30 +104,18 @@ function Register() {
           Start optimizing your enterprise subscriptions today.
         </p>
 
-        {/* <div className="field">
-          <label>Full Name</label>
-          <div className="input-wrapper">
-            <input placeholder="Jane Doe"           ref={nameref}
-  />
-          </div>
-        </div> */}
-
         <div className="field">
           <label>Email Address</label>
           <div className="input-wrapper">
-            <input placeholder="jane@company.com"            ref={emailref}
-/>
+            <input placeholder="jane@company.com" ref={emailref} />
           </div>
         </div>
 
         <div className="field">
           <label>Password</label>
           <div className="input-wrapper">
-            <input type="password" placeholder="••••••••"            ref={passwordref}
-/>
+            <input type="password" placeholder="••••••••" ref={passwordref} />
           </div>
-
-          
         </div>
 
         <div className="terms">
@@ -144,23 +135,23 @@ function Register() {
           <span>OR CONTINUE WITH</span>
         </div>
 
-    <button
-  className="google-btn"
-  onClick={handleGoogleLogin}
->
-  <img
-    src="https://www.svgrepo.com/show/475656/google-color.svg"
-    alt=""
-  />
-  Continue with Google
-</button>
+        <button
+          className="google-btn"
+          onClick={handleGoogleLogin}
+        >
+          <img
+            src="https://www.svgrepo.com/show/475656/google-color.svg"
+            alt=""
+          />
+          Continue with Google
+        </button>
       </div>
 
-      <p className="login" >
+      <p className="login">
         Already have an account? <a onClick={() => navigate("/")}>Log in</a>
       </p>
     </div>
   );
 }
 
-export default Register
+export default Register;
