@@ -1,5 +1,4 @@
 const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
 const User = require("./usermodel");
 
 const register = async (req, res) => {
@@ -27,14 +26,7 @@ const register = async (req, res) => {
             isVerified: true
         });
 
-        const token = jwt.sign(
-            { id: user._id },
-            process.env.JWT_SECRET,
-            { expiresIn: "7d" }
-        );
-
         res.status(201).json({
-            token,
             user
         });
 
