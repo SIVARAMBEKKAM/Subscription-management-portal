@@ -25,7 +25,7 @@ function Register() {
 
     try {
       const res = await axios.post(
-        "https//subscription-management-portal.onrender.com/api/auth/register",
+        "https://subscription-management-portal.onrender.com/api/auth/register",
         {
           email: emailref.current.value,
           password: passwordref.current.value
