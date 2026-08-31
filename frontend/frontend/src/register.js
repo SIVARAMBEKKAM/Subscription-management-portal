@@ -1,147 +1,478 @@
-
-import React from 'react'
-import './sign.css'
+import React, { useRef } from "react";
+import "./sign.css";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { useRef } from "react";
+
 import {
-  signInWithPopup
+    signInWithPopup
 } from "firebase/auth";
 
 import {
-  auth,
-  provider
+    auth,
+    provider
 } from "./firebase";
-
 
 
 function Register() {
 
-  const navigate = useNavigate();
-  const emailref = useRef();
-  const passwordref = useRef();
+    const navigate = useNavigate();
 
-  const handleRegister = async (e) => {
-    e.preventDefault();
+    const emailref = useRef();
 
-    try {
-      const res = await axios.post(
-       "https://subscription-management-portal.onrender.com/api/auth/register",
-        {
-          email: emailref.current.value,
-          password: passwordref.current.value
+    const passwordref = useRef();
+
+
+    // ==========================================
+    // NORMAL REGISTER
+    // ==========================================
+
+    const handleRegister = async (e) => {
+
+        e.preventDefault();
+
+        try {
+
+            const email =
+                emailref.current.value.trim();
+
+            const password =
+                passwordref.current.value;
+
+
+            if (!email || !password) {
+
+                alert(
+                    "Please enter email and password"
+                );
+
+                return;
+
+            }
+
+
+            const res = await axios.post(
+
+                "https://subscription-management-portal.onrender.com/api/auth/register",
+
+                {
+                    email,
+                    password
+                }
+
+            );
+
+
+            console.log(
+                "REGISTER RESPONSE:",
+                res.data
+            );
+
+
+            // ==================================
+            // CHECK USER DATA
+            // ==================================
+
+            if (
+                res.data.success &&
+                res.data.user
+            ) {
+
+                localStorage.setItem(
+
+                    "user",
+
+                    JSON.stringify(
+                        res.data.user
+                    )
+
+                );
+
+
+                alert(
+                    "Registration Successful"
+                );
+
+
+                navigate("/dashboard");
+
+            }
+
+            else {
+
+                console.log(
+                    "User data missing:",
+                    res.data
+                );
+
+
+                alert(
+
+                    res.data.message ||
+
+                    "Registration successful, but user data was not returned."
+
+                );
+
+            }
+
         }
-      );
 
-      if (res.data && res.data.user) {
-        localStorage.setItem("user", JSON.stringify(res.data.user));
+        catch (error) {
 
-        alert("Registration Successful. Please log in.");
-        navigate("/"); // no token issued on register, so go to Login page
-      } else {
-        console.warn("Register succeeded but response is missing user:", res.data);
-        alert("Registration succeeded but something went wrong. Please try logging in.");
-        navigate("/");
-      }
+            console.log(
+                "Register Error:",
+                error
+            );
 
-    } catch (error) {
-      console.log(error);
-      console.log(error.response?.data);
 
-      alert(
-        error.response?.data?.message ||
-        error.message
-      );
-    }
-  };
+            console.log(
+                "Server Response:",
+                error.response?.data
+            );
 
-  const handleGoogleLogin = async () => {
-    try {
-      const result = await signInWithPopup(auth, provider);
-      const firebaseUser = result.user;
 
-      const response = await axios.post(
-       "https://subscription-management-portal.onrender.com/api/auth/google",
-        {
-          email: firebaseUser.email,
-          uid: firebaseUser.uid
+            alert(
+
+                error.response?.data?.message ||
+
+                error.message ||
+
+                "Registration failed"
+
+            );
+
         }
-      );
 
-      if (response.data && response.data.user) {
-        localStorage.setItem("user", JSON.stringify(response.data.user));
-        if (response.data.token) {
-          localStorage.setItem("token", response.data.token);
+    };
+
+
+    // ==========================================
+    // GOOGLE LOGIN / REGISTER
+    // ==========================================
+
+    const handleGoogleLogin = async () => {
+
+        try {
+
+            const result =
+                await signInWithPopup(
+                    auth,
+                    provider
+                );
+
+
+            const firebaseUser =
+                result.user;
+
+
+            console.log(
+                "Firebase User:",
+                firebaseUser
+            );
+
+
+            const response =
+                await axios.post(
+
+                    "https://subscription-management-portal.onrender.com/api/auth/google",
+
+                    {
+                        email:
+                            firebaseUser.email,
+
+                        uid:
+                            firebaseUser.uid
+                    }
+
+                );
+
+
+            console.log(
+                "GOOGLE RESPONSE:",
+                response.data
+            );
+
+
+            if (
+                response.data.success &&
+                response.data.user
+            ) {
+
+                localStorage.setItem(
+
+                    "user",
+
+                    JSON.stringify(
+                        response.data.user
+                    )
+
+                );
+
+
+                navigate("/dashboard");
+
+            }
+
+            else {
+
+                alert(
+
+                    response.data.message ||
+
+                    "Google login failed"
+
+                );
+
+            }
+
         }
-        navigate("/dashboard");
-      } else {
-        alert("Google login succeeded but something went wrong loading your account.");
-      }
 
-    } catch (error) {
-      console.log(error);
-      alert(error.response?.data?.message || error.message);
-    }
-  };
+        catch (error) {
 
-  return (
-    <div className="signup-page">
-      <div className="brand">
-        <div className="logo"><img src='icon.png'></img></div>
-        <h1>SubOptimize</h1>
-      </div>
+            console.log(
+                "Google Login Error:",
+                error
+            );
 
-      <div className="card">
-        <h2>Create your free account</h2>
-        <p className="subtitle">
-          Start optimizing your enterprise subscriptions today.
-        </p>
 
-        <div className="field">
-          <label>Email Address</label>
-          <div className="input-wrapper">
-            <input placeholder="jane@company.com" ref={emailref} />
-          </div>
+            console.log(
+                "Server Response:",
+                error.response?.data
+            );
+
+
+            alert(
+
+                error.response?.data?.message ||
+
+                error.message ||
+
+                "Google login failed"
+
+            );
+
+        }
+
+    };
+
+
+    // ==========================================
+    // UI
+    // ==========================================
+
+    return (
+
+        <div className="signup-page">
+
+
+            {/* ================= BRAND ================= */}
+
+            <div className="brand">
+
+                <div className="logo">
+
+                    <img
+                        src="icon.png"
+                        alt="SubOptimize"
+                    />
+
+                </div>
+
+
+                <h1>
+                    SubOptimize
+                </h1>
+
+            </div>
+
+
+            {/* ================= CARD ================= */}
+
+            <div className="card">
+
+
+                <h2>
+                    Create your free account
+                </h2>
+
+
+                <p className="subtitle">
+
+                    Start optimizing your enterprise
+                    subscriptions today.
+
+                </p>
+
+
+                {/* ================= EMAIL ================= */}
+
+                <div className="field">
+
+                    <label>
+                        Email Address
+                    </label>
+
+
+                    <div className="input-wrapper">
+
+                        <input
+
+                            type="email"
+
+                            placeholder="jane@company.com"
+
+                            ref={emailref}
+
+                        />
+
+                    </div>
+
+                </div>
+
+
+                {/* ================= PASSWORD ================= */}
+
+                <div className="field">
+
+                    <label>
+                        Password
+                    </label>
+
+
+                    <div className="input-wrapper">
+
+                        <input
+
+                            type="password"
+
+                            placeholder="••••••••"
+
+                            ref={passwordref}
+
+                        />
+
+                    </div>
+
+                </div>
+
+
+                {/* ================= TERMS ================= */}
+
+                <div className="terms">
+
+                    <input
+                        type="checkbox"
+                    />
+
+
+                    <span>
+
+                        I agree to the{" "}
+
+                        <a href="/">
+                            Terms of Service
+                        </a>{" "}
+
+                        and{" "}
+
+                        <a href="/">
+                            Privacy Policy
+                        </a>.
+
+                    </span>
+
+                </div>
+
+
+                {/* ================= REGISTER ================= */}
+
+                <button
+
+                    className="signup-btn"
+
+                    onClick={handleRegister}
+
+                >
+
+                    Sign Up
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+
+                {/* ================= DIVIDER ================= */}
+
+                <div className="divider">
+
+                    <span>
+                        OR CONTINUE WITH
+                    </span>
+
+                </div>
+
+
+                {/* ================= GOOGLE ================= */}
+
+                <button
+
+                    className="google-btn"
+
+                    onClick={handleGoogleLogin}
+
+                >
+
+                    <img
+
+                        src="https://www.svgrepo.com/show/475656/google-color.svg"
+
+                        alt="Google"
+
+                    />
+
+
+                    Continue with Google
+
+                </button>
+
+            </div>
+
+
+            {/* ================= LOGIN ================= */}
+
+            <p className="login">
+
+                Already have an account?{" "}
+
+
+                <a
+
+                    href="/"
+
+                    onClick={(e) => {
+
+                        e.preventDefault();
+
+                        navigate("/");
+
+                    }}
+
+                >
+
+                    Log in
+
+                </a>
+
+            </p>
+
+
         </div>
 
-        <div className="field">
-          <label>Password</label>
-          <div className="input-wrapper">
-            <input type="password" placeholder="••••••••" ref={passwordref} />
-          </div>
-        </div>
+    );
 
-        <div className="terms">
-          <input type="checkbox" />
-          <span>
-            I agree to the <a>Terms of Service</a> and{" "}
-            <a>Privacy Policy</a>.
-          </span>
-        </div>
-
-        <button className="signup-btn" onClick={handleRegister}>
-          Sign Up
-          <span>→</span>
-        </button>
-
-        <div className="divider">
-          <span>OR CONTINUE WITH</span>
-        </div>
-
-        <button className="google-btn" onClick={handleGoogleLogin}>
-          <img
-            src="https://www.svgrepo.com/show/475656/google-color.svg"
-            alt=""
-          />
-          Continue with Google
-        </button>
-      </div>
-
-      <p className="login">
-        Already have an account? <a onClick={() => navigate("/")}>Log in</a>
-      </p>
-    </div>
-  );
 }
+
 
 export default Register;

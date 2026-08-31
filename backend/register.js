@@ -5,36 +5,138 @@ const register = async (req, res) => {
 
     try {
 
-        const { email, password } = req.body;
+        // ==========================================
+        // GET DATA
+        // ==========================================
+
+        const {
+            email,
+            password
+        } = req.body;
+
+
+        // ==========================================
+        // VALIDATION
+        // ==========================================
+
+        if (!email || !password) {
+
+            return res.status(400).json({
+
+                success: false,
+
+                message:
+                    "Email and password are required"
+
+            });
+
+        }
+
+
+        // ==========================================
+        // CHECK EXISTING USER
+        // ==========================================
 
         const existingUser =
             await User.findOne({ email });
 
+
         if (existingUser) {
+
             return res.status(400).json({
-                message: "User already exists"
+
+                success: false,
+
+                message:
+                    "User already exists"
+
             });
+
         }
 
+
+        // ==========================================
+        // HASH PASSWORD
+        // ==========================================
+
         const hashedPassword =
-            await bcrypt.hash(password, 10);
+            await bcrypt.hash(
+                password,
+                10
+            );
+
+
+        // ==========================================
+        // CREATE USER
+        // ==========================================
 
         const user = await User.create({
+
             email,
-            password: hashedPassword,
-            authProvider: "local",
-            isVerified: true
+
+            password:
+                hashedPassword,
+
+            authProvider:
+                "local",
+
+            isVerified:
+                true
+
         });
+
+
+        // ==========================================
+        // SUCCESS RESPONSE
+        // ==========================================
 
         res.status(201).json({
-            user
+
+            success: true,
+
+            message:
+                "Registration successful",
+
+            user: {
+
+                _id:
+                    user._id,
+
+                email:
+                    user.email,
+
+                authProvider:
+                    user.authProvider,
+
+                isVerified:
+                    user.isVerified
+
+            }
+
         });
 
     }
+
     catch (err) {
+
+        console.log(
+            "Register Error:",
+            err
+        );
+
+
         res.status(500).json({
-            message: err.message
+
+            success: false,
+
+            message:
+                err.message
+
         });
+
     }
-}
+
+};
+
+
 module.exports = register;
