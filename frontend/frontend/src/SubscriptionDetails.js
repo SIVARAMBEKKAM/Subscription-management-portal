@@ -69,7 +69,7 @@ function SubscriptionDetails() {
         try {
 
             const res = await axios.get(
-                `http://localhost:8000/api/subscription/details/${id}`
+                `http://subscription-management-portal.onrender.com/api/subscription/details/${id}`
             );
 
             console.log(
@@ -119,7 +119,7 @@ function SubscriptionDetails() {
 
 
             const res = await axios.get(
-                `http://localhost:8000/api/usage/history/${id}`
+                `http://subscription-management-portal.onrender.com/api/usage/history/${id}`
             );
 
 

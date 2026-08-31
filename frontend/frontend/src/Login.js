@@ -61,29 +61,79 @@ const handleLogin = async (e) => {
 
   }
 };const handleGoogleLogin = async () => {
-  try {
-    const result = await signInWithPopup(auth, provider);
 
-    const firebaseUser = result.user;
+    try {
 
-    const response = await axios.post(
-      "https://subscription-management-portal.onrender.com/api/auth/google",
-      {
-        email: firebaseUser.email,
-        uid: firebaseUser.uid,
-      }
-    );
+        const result = await signInWithPopup(
+            auth,
+            provider
+        );
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(response.data.user)
-    );
+        const firebaseUser = result.user;
 
-    navigate("/dashboard");
+        console.log(
+            "Firebase User:",
+            firebaseUser
+        );
 
-  } catch (error) {
-    console.log(error);
-  }
+        const response = await axios.post(
+
+            "https://subscription-management-portal.onrender.com/api/auth/google",
+
+            {
+                email: firebaseUser.email,
+                uid: firebaseUser.uid
+            }
+
+        );
+
+        console.log(
+            "GOOGLE RESPONSE:",
+            response.data
+        );
+
+        if (
+            response.data.success &&
+            response.data.user
+        ) {
+
+            localStorage.setItem(
+                "user",
+                JSON.stringify(
+                    response.data.user
+                )
+            );
+
+            navigate("/dashboard");
+
+        } else {
+
+            alert(
+                response.data.message ||
+                "Google login failed"
+            );
+
+        }
+
+    } catch (error) {
+
+        console.log(
+            "Google Login Error:",
+            error
+        );
+
+        console.log(
+            "Server Response:",
+            error.response?.data
+        );
+
+        alert(
+            error.response?.data?.message ||
+            "Google login failed"
+        );
+
+    }
+
 };
 
 
