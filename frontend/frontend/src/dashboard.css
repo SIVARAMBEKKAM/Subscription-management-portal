@@ -291,6 +291,7 @@
     display:flex;
     justify-content:space-between;
     align-items:center;
+    margin-left: 30px;
     padding:18px 24px;
     border-bottom:1px solid #f2f2f7;
 }
@@ -525,230 +526,263 @@
    MOBILE
 =========================== */
 
-@media (max-width:768px){
 
-    .dashboard-content{
-        margin-left:0;
-        padding:16px;
-        padding-bottom:50px;
-        margin-bottom: 10px;
-        
+@media (max-width: 768px) {
+
+    /* ── Layout ── */
+    .dashboard-content {
+        margin-left: 0;
+        padding: 16px;
+        padding-bottom: 80px;
     }
 
-    /* Header */.activity-card{
-        width:100%;
+    /* ── Header ── */
+    .dashboard-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
     }
 
-    .dashboard-header{
-        flex-direction:column;
-        gap:15px;
-        align-items:stretch;
+    .dashboard-search {
+        width: 100%;
     }
 
-    .dashboard-search{
-        width:100%;
+    .dashboard-right {
+        justify-content: space-between;
+        width: 100%;
     }
 
-    .dashboard-right{
-        justify-content:space-between;
+    .dashboard-profile img {
+        width: 40px;
+        height: 40px;
     }
 
-    .dashboard-profile img{
-        width:40px;
-        height:40px;
+    .dashboard-profile h4 {
+        font-size: 13px;
     }
 
-    .dashboard-profile h4{
-        font-size:13px;
+    .dashboard-profile span {
+        font-size: 11px;
     }
 
-    .dashboard-profile span{
-        font-size:11px;
+    /* ── Title ── */
+    .dashboard-title h1 {
+        font-size: 28px;
     }
 
-    /* Title */
-
-    .dashboard-title h1{
-        font-size:28px;
+    .dashboard-title p {
+        font-size: 14px;
     }
 
-    .dashboard-title p{
-        font-size:14px;
+    /* ── Stats ── */
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;   /* 2-col keeps it compact on phones */
+        gap: 12px;
     }
 
-    /* Stats */
-
-    .stats-grid{
-        grid-template-columns:1fr;
-        gap:15px;
+    .stat-card {
+        padding: 16px;
+        height: auto;                     /* let content dictate height */
     }
 
-    .stat-card{
-        padding:18px;
-        height: 100px;
-        margin-bottom: 0;
+    .stat-card h2 {
+        font-size: 20px;
     }
 
-    .stat-card h2{
-        font-size:18px;
-    }
-     .stat-card p{
-    }
-
-    /* Main */
-
-    .dashboard-main{
-        grid-template-columns:1fr;
+    /* ── Main wrapper ── */
+    .dashboard-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
     }
 
-    .dashboard-right-panel{
-        display:flex;
-        flex-direction:column;
+    /* ── Left column (chart + activity stacked) ── */
+    .dashboard-left {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    /* ── Right panel (insight + health + quick-actions stacked) ── */
+    .dashboard-right-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
         margin-left: 0;
     }
 
-    /* Chart */
+    /* ── Chart card ── */
+    .chart-card {
+        width: 100%;
+        padding: 18px;
+        margin-bottom: 0;
+    }
 
-    .chart-card{
-        padding:18px;
+    .chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .chart-placeholder {
+        height: 220px;
+    }
+
+    .chart-line {
+        top: 60px;
+        height: 120px;
+    }
+
+    /* ── Activity card ── */
+    .activity-card {
         width: 100%;
         margin-bottom: 0;
     }
 
-    .chart-header{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:15px;
+    .activity-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
     }
 
-    .chart-placeholder{
-        height:220px;
+    .activity-left {
+        flex: 1;
+        gap: 12px;
     }
 
-    .chart-line{
-        top:60px;
-        height:120px;
+    .activity-left h4 {
+        font-size: 14px;
     }
 
-    /* Activity */
-
-    .activity-item{
-        flex-direction:row;
-        align-items:flex-start;
-        gap:5px;
-        width: 100%;
+    .activity-left p {
+        font-size: 12px;
     }
 
-    .activity-right{
-        text-align:left;
-        margin-left:70px;
+    .activity-right {
+        text-align: right;
+        margin-left: 0;        /* remove the old magic 70px offset */
+        flex-shrink: 0;
     }
 
-    .activity-icon{
-        width:45px;
-        height:45px;
-        font-size:18px;
+    .activity-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+        flex-shrink: 0;
     }
 
-    /* AI */
-
-    .insight-card{
-        padding:22px;
+    /* ── AI Insight card ── */
+    .insight-card {
+        padding: 22px;
     }
 
-    .insight-card h2{
-        font-size:22px;
+    .insight-card h2 {
+        font-size: 22px;
     }
 
-    /* Health */
-
-    .score-circle{
-        width:150px;
-        height:150px;
+    /* ── Health card ── */
+    .score-circle {
+        width: 150px;
+        height: 150px;
     }
 
-    .score-circle h1{
-        font-size:44px;
+    .score-circle h1 {
+        font-size: 44px;
     }
 
-    /* Quick Actions */
-
-    .action-grid{
-        grid-template-columns:1fr;
+    /* ── Quick actions ── */
+    .action-grid {
+        grid-template-columns: 1fr 1fr;   /* keep 2-col on most phones */
     }
 
 }
 
 
-
 /* ===========================
-   SMALL MOBILE
+   SMALL MOBILE  (max-width: 480px)
+   — only these blocks changed
 =========================== */
 
-@media (max-width:480px){
+@media (max-width: 480px) {
 
-    .dashboard-content{
-        padding:14px;
-        padding-bottom:90px;
+    .dashboard-content {
+        padding: 12px;
+        padding-bottom: 90px;
     }
 
-    .dashboard-search{
-        height:42px;
+    .dashboard-search {
+        height: 42px;
     }
-    .header-icon{
+
+    .header-icon {
         display: none;
     }
 
-    .dashboard-search input{
-        font-size:14px;
+    .dashboard-search input {
+        font-size: 14px;
     }
 
-    .dashboard-title h1{
-        font-size:24px;
+    /* ── Title ── */
+    .dashboard-title h1 {
+        font-size: 22px;
     }
 
-    .dashboard-title p{
-        font-size:13px;
+    .dashboard-title p {
+        font-size: 13px;
     }
 
-    .stat-card{
-        border-radius:14px;
+    /* ── Stats — single column on very small screens ── */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
     }
 
+    .stat-card {
+        border-radius: 14px;
+    }
+
+    /* ── Cards border-radius ── */
     .chart-card,
     .activity-card,
     .insight-card,
     .health-card,
-    .quick-actions{
-        border-radius:14px;
+    .quick-actions {
+        border-radius: 14px;
     }
 
-    .chart-placeholder{
-        height:180px;
+    /* ── Chart ── */
+    .chart-placeholder {
+        height: 180px;
     }
 
-    .chart-line{
-        height:90px;
+    .chart-line {
+        height: 90px;
     }
 
-    .activity-header{
-        padding:18px;
+    /* ── Activity ── */
+    .activity-header {
+        padding: 16px 18px;
     }
 
-    .activity-item{
-        padding:16px 18px;
-    }
-    .dashboard-main{
-display: grid;
+    .activity-item {
+        padding: 14px 16px;
     }
 
-    .score-circle{
-        width:130px;
-        height:130px;
+    /* ── Quick actions — single column on tiny screens ── */
+    .action-grid {
+        grid-template-columns: 1fr;
     }
 
-    .score-circle h1{
-        font-size:38px;
+    /* ── Health ── */
+    .score-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .score-circle h1 {
+        font-size: 38px;
     }
 
 }

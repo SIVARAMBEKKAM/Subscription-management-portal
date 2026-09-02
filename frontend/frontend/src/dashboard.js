@@ -188,9 +188,7 @@ function Dashboard() {
               dashboard.recentActivity.map((item) => (
                 <div className="activity-item" key={item._id}>
                   <div className="activity-left">
-                    <div className="activity-icon">
-                      {item.vendor ? item.vendor.charAt(0).toUpperCase() : "?"}
-                    </div>
+                    
                     <div>
                       <h4>{item.vendor}</h4>
                       <p>{item.category}</p>

@@ -669,10 +669,11 @@
 @media(max-width:1100px){
 
 .main-content{
-    margin-left: 0;
+     margin-left:220px;
+        padding:22px;
 }
 .stats-grid{
-    grid-template-columns:1fr;
+        grid-template-columns:repeat(2,1fr);
 }
 
 .weekly-section{

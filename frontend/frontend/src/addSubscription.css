@@ -308,7 +308,9 @@ body{
 ========================================== */
 
 @media (max-width:1200px){
-
+   .main-content{
+  margin-left:220px;
+        padding:22px;    }
     .sidebar{
         width:220px;
     }
